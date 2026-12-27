@@ -105,6 +105,7 @@ jobs:
       - name: Ask proxy.golang.org to fetch the module versions
         env:
           GO_MODULES: ${{ needs.plan.outputs.go }}
+          GH_TOKEN: ${{ github.token }}
           ROOT: ${{ needs.plan.outputs.root }}
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
@@ -117,7 +118,9 @@ jobs:
               echo "::notice::$mod: tag $t does not exist - skipped (subdirectory modules need a tag '$dir/vX.Y.Z')"; continue
             fi
             # the module path that counts is the one in go.mod at the Go tag (it can differ from the release tag)
-            tmod=$(curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$t/$dir/go.mod" | awk '/^module /{print $2; exit}') && [ -n "$tmod" ] && mod=$tmod
+            # contents API (not raw.githubusercontent.com): Go tags contain '/' (sdk/go/vX.Y.Z), which the raw URL cannot tell from the path
+            tmod=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/$dir/go.mod?ref=$t" | awk '/^module /{print $2; exit}') && [ -n "$tmod" ] && mod=$tmod
             esc=$(echo "$mod" | sed -E 's/([A-Z])/!\L\1/g')
             for i in 1 2 3 4 5; do
               code=$(curl -s -o /tmp/info -w '%{http_code}' "https://proxy.golang.org/$esc/@v/v$VERSION.info")
