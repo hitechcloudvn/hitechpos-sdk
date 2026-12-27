@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	hitechpos "github.com/hitechcloudvn/hitechpos-sdk/go"
+	hitechpos "github.com/hitechcloudvn/hitechpos-sdk/sdk/go"
 )
 
 func main() {

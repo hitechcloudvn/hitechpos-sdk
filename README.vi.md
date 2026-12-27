@@ -23,7 +23,7 @@ mặt và công nợ, đọc báo cáo phân tích, và kết nối sàn thươn
 | Node.js / TypeScript | `@hitechcloudvn/hitechpos-sdk` (npm) | [`sdk/nodejs`](sdk/nodejs) |
 | Python | `hitechpos` (PyPI) | [`sdk/python`](sdk/python) |
 | PHP | `hitechcloudvn/hitechpos-sdk` (Composer) | [`sdk/php`](sdk/php) |
-| Go | `github.com/hitechcloudvn/hitechpos-sdk/go` | [`sdk/go`](sdk/go) |
+| Go | `github.com/hitechcloudvn/hitechpos-sdk/sdk/go` | [`sdk/go`](sdk/go) |
 | Java | `vn.hitechcloud:hitechpos-sdk` (Maven) | [`sdk/java`](sdk/java) |
 
 Kèm theo: [MCP server](mcp) và [đặc tả OpenAPI 3.0](openapi.json).

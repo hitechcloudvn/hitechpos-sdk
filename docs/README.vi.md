@@ -27,5 +27,5 @@ Chào mừng bạn đến với tài liệu của bộ SDK HiTechPos — nền t
 | Node.js / TypeScript | `@hitechcloudvn/hitechpos-sdk` | [`../sdk/nodejs`](../sdk/nodejs) |
 | Python | `hitechpos` | [`../sdk/python`](../sdk/python) |
 | PHP | `hitechcloudvn/hitechpos-sdk` | [`../sdk/php`](../sdk/php) |
-| Go | `github.com/hitechcloudvn/hitechpos-sdk/go` | [`../sdk/go`](../sdk/go) |
+| Go | `github.com/hitechcloudvn/hitechpos-sdk/sdk/go` | [`../sdk/go`](../sdk/go) |
 | Java | `vn.hitechcloud:hitechpos-sdk` | [`../sdk/java`](../sdk/java) |

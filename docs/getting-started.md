@@ -30,7 +30,7 @@ npm install @hitechcloudvn/hitechpos-sdk
 composer require hitechcloudvn/hitechpos-sdk
 
 # Go
-go get github.com/hitechcloudvn/hitechpos-sdk/go
+go get github.com/hitechcloudvn/hitechpos-sdk/sdk/go
 
 # Java (Maven)
 # <dependency><groupId>vn.hitechcloud</groupId><artifactId>hitechpos-sdk</artifactId><version>1.0.0</version></dependency>
