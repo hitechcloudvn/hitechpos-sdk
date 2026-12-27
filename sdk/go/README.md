@@ -9,7 +9,7 @@ Official Go SDK for the [HiTechPos](https://pos.hitechcloud.vn) sales & POS API.
 ## Installation
 
 ```bash
-go get github.com/hitechcloudvn/hitechpos-sdk/go
+go get github.com/hitechcloudvn/hitechpos-sdk/sdk/go
 ```
 
 ## Quick start

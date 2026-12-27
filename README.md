@@ -23,7 +23,7 @@ clean REST API with a unified JSON envelope.
 | Node.js / TypeScript | `@hitechcloudvn/hitechpos-sdk` (npm) | [`sdk/nodejs`](sdk/nodejs) |
 | Python | `hitechpos` (PyPI) | [`sdk/python`](sdk/python) |
 | PHP | `hitechcloudvn/hitechpos-sdk` (Composer) | [`sdk/php`](sdk/php) |
-| Go | `github.com/hitechcloudvn/hitechpos-sdk/go` | [`sdk/go`](sdk/go) |
+| Go | `github.com/hitechcloudvn/hitechpos-sdk/sdk/go` | [`sdk/go`](sdk/go) |
 | Java | `vn.hitechcloud:hitechpos-sdk` (Maven) | [`sdk/java`](sdk/java) |
 
 Also included: an [MCP server](mcp) and an [OpenAPI 3.0 spec](openapi.json).

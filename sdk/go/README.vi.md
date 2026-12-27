@@ -9,7 +9,7 @@ Bộ SDK Go chính thức cho API bán hàng & POS [HiTechPos](https://pos.hitec
 ## Cài đặt
 
 ```bash
-go get github.com/hitechcloudvn/hitechpos-sdk/go
+go get github.com/hitechcloudvn/hitechpos-sdk/sdk/go
 ```
 
 ## Bắt đầu nhanh
