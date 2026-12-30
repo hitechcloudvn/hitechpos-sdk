@@ -1,34 +1,23 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechPos SDK: Products, orders, stock and reports of a HiTechPos shop through 116 methods"></p>
+
 # HiTechPos SDK
 
-> **English** | [Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md)
 
----
+SDKs for the HiTechPos sales and point-of-sale API in Node.js, Python, PHP, Go and Java. They suit anyone who connects a web shop, an accounting tool or a warehouse to HiTechPos. You need an API token of the shop; data always belongs to one shop, and stock is counted per warehouse.
 
-[![CI](https://github.com/hitechcloudvn/hitechpos-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechpos-sdk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechpos-sdk-en.pptx), [PDF](docs/presentation/hitechpos-sdk-en.pdf)
 
-> Official multi-language SDK for the [HiTechPos API](https://pos.hitechcloud.vn) —
-> the multi-channel sales & point-of-sale platform by HiTechCloud.
-> **116 methods across 21 resource groups.**
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Groups you will use most: Products; Orders; Stock; Customers and promotions; Cash and debt; Marketplaces"></p>
 
-HiTechPos lets you sync products, push orders, adjust inventory across warehouses in
-real time, manage customers and suppliers, run promotions, reconcile cash and debt,
-read analytics, and connect marketplaces (Shopee / Lazada / TikTok Shop) — all over a
-clean REST API with a unified JSON envelope.
+## How it works
 
-## Supported languages
-
-| Language | Package | Directory |
-|----------|---------|-----------|
-| Node.js / TypeScript | `@hitechcloudvn/hitechpos-sdk` (npm) | [`sdk/nodejs`](sdk/nodejs) |
-| Python | `hitechpos` (PyPI) | [`sdk/python`](sdk/python) |
-| PHP | `hitechcloudvn/hitechpos-sdk` (Composer) | [`sdk/php`](sdk/php) |
-| Go | `github.com/hitechcloudvn/hitechpos-sdk/sdk/go` | [`sdk/go`](sdk/go) |
-| Java | `vn.hitechcloud:hitechpos-sdk` (Maven) | [`sdk/java`](sdk/java) |
-
-Also included: an [MCP server](mcp) and an [OpenAPI 3.0 spec](openapi.json).
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Sale at the counter → Webhook → Verify → Update"></p>
 
 ## API basics
+
+[![CI](https://github.com/hitechcloudvn/hitechpos-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechpos-sdk/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 - **Host:** `https://pos.hitechcloud.vn` (sandbox: `https://pos-sandbox.hitechcloud.vn`)
 - **Base path:** `/api/v1`
@@ -49,7 +38,19 @@ Also included: an [MCP server](mcp) and an [OpenAPI 3.0 spec](openapi.json).
 }
 ```
 
-## Quick start (Python)
+## Install
+
+The packages are not on npm, PyPI, Packagist or Maven Central yet, so the short commands you may find in older pages do not work. Install from this repository:
+
+| Language | How |
+|---|---|
+| Python 3.8+ | `pip install "hitechpos @ git+https://github.com/hitechcloudvn/hitechpos-sdk@v1.0.1#subdirectory=sdk/python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechpos-sdk/sdk/go@v1.0.1` |
+| Node.js 18+ | clone, then `cd sdk/nodejs && npm install && npm run build`, and `npm install /path/to/sdk/nodejs` in your project (`@hitechcloudvn/hitechpos-sdk`) |
+| PHP 8.0+ | `composer config repositories.hitechcloud path /path/to/sdk/php && composer require "hitechcloudvn/hitechpos-sdk:*@dev"` |
+| Java 11+ | `mvn install` in `sdk/java`, then use `vn.hitechcloud:hitechpos-sdk:1.0.0` |
+
+## Quick start
 
 ```python
 from hitechpos import HiTechPos
@@ -88,7 +89,7 @@ See each SDK's README for the equivalent in Node, PHP, Go and Java, and
 | `users` | 1 | Shop staff |
 | `geo` | 3 | Provinces / districts / communes |
 
-## Common conventions (all SDKs)
+## Client options and errors
 
 - Client constructor: `token`, `base_url`, `timeout`, `max_retries`.
 - Typed errors: authentication (401), authorization (403), not-found (404),
@@ -108,9 +109,31 @@ before processing.
 
 ## Documentation
 
-Documentation lives in [`docs/`](docs) in English and Vietnamese: getting started,
-authentication, API reference, error handling and rate limiting.
+- [Getting started](docs/getting-started.md)
+- [Authentication](docs/authentication.md)
+- [API reference](docs/api-reference.md)
+- [Error handling](docs/error-handling.md)
+- [Pagination and rate limits](docs/rate-limiting.md)
+- [OpenAPI specification](openapi.json)
+
+## MCP server
+
+[`mcp/`](mcp/README.md) holds a Node.js server that gives an AI assistant a small set of tools for this API. It runs on your machine with your own credentials.
+
+## Development
+
+```bash
+(cd sdk/python && pip install -e ".[dev]" && pytest -q)
+(cd sdk/nodejs && npm install && npm run build)
+(cd sdk/go && go vet ./... && go test ./...)
+```
+
+CI also validates `openapi.json` and checks the PHP and Java SDKs.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). © HiTechCloud Vietnam
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
